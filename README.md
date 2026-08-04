@@ -1,295 +1,246 @@
-# Employee Database Management Using MySQL
+# 👨‍💼 Employee Database Management Using MySQL
 
 ## 📌 Project Overview
 
-This project focuses on designing and managing an **Employee Database using MySQL** to store employee, department, and location information in a structured relational format.
+This project demonstrates the complete development and management of an **Employee Database using MySQL**. It covers both **Database Design (DDL)** and **Data Querying & Analysis (DML)** concepts.
 
-The project demonstrates the practical implementation of **Data Definition Language (DDL)** commands such as `CREATE`, `ALTER`, `RENAME`, `TRUNCATE`, and `DROP`, along with database constraints to maintain **data accuracy, consistency, and integrity**.
+The project begins with designing a relational database by creating tables, defining relationships, and implementing constraints. It then continues with inserting employee data and performing SQL queries to retrieve, filter, sort, group, and analyze information using various SQL techniques.
+
+Overall, this project provides hands-on experience in **database design, data manipulation, SQL querying, JOIN operations, aggregate functions, and window functions**, simulating real-world business scenarios.
 
 ---
 
-## 🎯 Project Objective
+## 🎯 Project Objectives
 
-The main objectives of this project are to:
-
-- Create an Employee Database with related tables.
-- Define appropriate data types for each column.
-- Establish relationships using Primary Keys and Foreign Keys.
-- Modify existing table structures using DDL commands.
-- Apply constraints to prevent invalid, duplicate, and missing data.
-- Maintain referential integrity between related tables.
+- ✅ Design and create a relational Employee Database.
+- ✅ Define appropriate data types and database constraints.
+- ✅ Establish relationships using Primary Keys and Foreign Keys.
+- ✅ Insert employee, department, and location data.
+- ✅ Retrieve and filter employee records using SQL queries.
+- ✅ Perform sorting, grouping, and aggregation.
+- ✅ Analyze business data using SQL JOIN operations.
+- ✅ Apply Window Functions for advanced data analysis.
+- ✅ Maintain data integrity and referential integrity.
 
 ---
 
 ## 🛠️ Tools & Technologies
 
-- **MySQL**
-- **MySQL Workbench**
-- **SQL**
-- **DDL Commands**
-- **Relational Database Design**
+- 🗄️ MySQL
+- 💻 MySQL Workbench
+- 📜 SQL
+- 🏗️ Data Definition Language (DDL)
+- ✏️ Data Manipulation Language (DML)
+- 🔗 Relational Database Design
 
 ---
 
 ## 🗂️ Database Structure
 
-The database consists of three main tables:
+The project consists of three relational tables.
 
-### Departments
+### 🏢 Department_Info
 
-Stores department-related information.
-
-| Column | Data Type | Description |
-|---|---|---|
-| department_id | INT | Unique department identifier |
-| department_name | VARCHAR(100) | Name of the department |
-
-### Location
-
-Stores location-related information.
-
-| Column | Data Type | Description |
-|---|---|---|
-| location_id | INT | Unique location identifier |
-| location_name | VARCHAR(30) | Name of the location |
-
-### Employees
-
-Stores employee information and connects employees with their respective departments and locations.
-
-| Column | Data Type | Description |
-|---|---|---|
-| employee_id | INT | Unique employee identifier |
-| employee_name | VARCHAR(50) | Employee name |
-| gender | ENUM('M','F') | Employee gender |
-| age | INT | Employee age |
-| hire_date | DATE | Employee joining date |
-| designation | VARCHAR(100) | Employee designation |
-| salary | DECIMAL(10,2) | Employee salary |
-| department_id | INT | Foreign Key for department |
-| location_id | INT | Foreign Key for location |
+| Column | Data Type |
+|---------|-----------|
+| department_id | INT |
+| department_name | VARCHAR(100) |
 
 ---
 
-## 🔗 Table Relationships
+### 📍 Locations
 
-The database follows a relational structure:
+| Column | Data Type |
+|---------|-----------|
+| location_id | INT |
+| location_name | VARCHAR(30) |
+
+---
+
+### 👨‍💼 Employees
+
+| Column | Data Type |
+|---------|-----------|
+| employee_id | INT |
+| employee_name | VARCHAR(50) |
+| gender | ENUM('M','F') |
+| email | VARCHAR(100) |
+| age | INT |
+| date_of_joining | DATE |
+| designation | VARCHAR(250) |
+| salary | DECIMAL(10,2) |
+| department_id | INT |
+| location_id | INT |
+
+---
+
+## 🔗 Database Relationships
 
 ```text
-Departments (1) ───────< Employees >─────── (1) Location
-        department_id          location_id
+Department_Info (1)
+        │
+        │
+        ├────────────── Employees ──────────────┐
+        │                                       │
+        ▼                                       ▼
+ department_id                          location_id
+                                               │
+                                               │
+                                         Locations (1)
 ```
 
-- **Departments → Employees:** One department can be associated with multiple employees.
-- **Location → Employees:** One location can be associated with multiple employees.
-- `department_id` and `location_id` in the Employees table are used as Foreign Keys.
+- 🔹 One Department can have multiple Employees.
+- 🔹 One Location can have multiple Employees.
+- 🔹 Employees table is linked using Foreign Keys.
 
 ---
 
-## 💻 DDL Operations Performed
+## 💻 Project Implementation
 
-### 1. Database & Table Creation
+### 🏗️ Phase 1 – Database Design (DDL)
 
-The Employee Database and the required tables were created using:
+The database was created using MySQL DDL commands.
 
-```sql
-CREATE DATABASE;
-CREATE TABLE;
-```
+**Operations Performed**
 
-Primary Keys were used to uniquely identify records, while Foreign Keys were used to establish relationships between tables.
+- 🆕 CREATE DATABASE
+- 📋 CREATE TABLE
+- ✏️ ALTER TABLE
+- 🔄 RENAME TABLE
+- 🧹 TRUNCATE TABLE
+- 🗑️ DROP TABLE
+- ❌ DROP DATABASE
 
----
+### 🔐 Constraints Implemented
 
-### 2. Table Alteration
-
-The `ALTER TABLE` command was used to modify the Employees table.
-
-The following changes were performed:
-
-- Added a new `email` column.
-- Modified `designation` to `VARCHAR(250)`.
-- Dropped the `age` column.
-- Renamed `hire_date` to `date_of_joining`.
-
-Example:
-
-```sql
-ALTER TABLE employees
-ADD COLUMN email VARCHAR(100);
-
-ALTER TABLE employees
-MODIFY designation VARCHAR(250);
-
-ALTER TABLE employees
-DROP COLUMN age;
-
-ALTER TABLE employees
-CHANGE hire_date date_of_joining DATE;
-```
+- 🔑 PRIMARY KEY
+- 🔗 FOREIGN KEY
+- 🚫 NOT NULL
+- ⭐ UNIQUE
+- 🔢 AUTO_INCREMENT
+- ✔️ CHECK
+- ⏰ DEFAULT
+- 🚻 ENUM
+- 🔄 ON DELETE CASCADE
+- 🔄 ON UPDATE CASCADE
 
 ---
 
-### 3. Table Renaming
+### 📥 Phase 2 – Data Manipulation & Querying (DML)
 
-Tables were renamed using the `RENAME TABLE` command.
+Employee, Department, and Location records were inserted into the database while maintaining referential integrity.
 
-```sql
-RENAME TABLE departments TO department_info;
+### 📝 SQL Queries Performed
 
-RENAME TABLE location TO locations;
-```
-
----
-
-### 4. TRUNCATE
-
-The Employees table was truncated to remove all records while retaining the table structure.
-
-```sql
-TRUNCATE TABLE employees;
-```
-
----
-
-### 5. DROP
-
-The Employees table and Employee Database were removed using DROP commands.
-
-```sql
-DROP TABLE employees;
-
-DROP DATABASE employee_database;
-```
+- 🔍 SELECT
+- 🎯 DISTINCT
+- 🏷️ ALIAS (AS)
+- 🔎 WHERE
+- ↕️ ORDER BY
+- 🔢 LIMIT
+- ➕ SUM()
+- 📊 AVG()
+- ⬇️ MIN()
+- 🗂️ GROUP BY
+- 🎯 HAVING
+- 🔗 INNER JOIN
+- ⬅️ LEFT JOIN
+- ➡️ RIGHT JOIN
+- 🔀 CROSS JOIN
+- 👥 SELF JOIN
+- 🥇 RANK()
+- 🏅 DENSE_RANK()
+- 📈 SUM() OVER() (Running Total)
 
 ---
 
-## 🔐 Constraints Implemented
+## 📊 Business Queries Performed
 
-Database constraints were implemented to maintain data integrity and consistency.
-
-### Primary Key
-
-Used to uniquely identify records in the database.
-
-- `department_id`
-- `location_id`
-- `employee_id`
-
-### Foreign Key
-
-Used to establish relationships between Employees and the respective Department and Location tables.
-
-```sql
-FOREIGN KEY (department_id)
-REFERENCES department_info(department_id);
-
-FOREIGN KEY (location_id)
-REFERENCES locations(location_id);
-```
-
-Referential actions were also implemented using:
-
-```sql
-ON DELETE CASCADE
-ON UPDATE CASCADE
-```
-
-### NOT NULL
-
-Used to ensure mandatory information is provided.
-
-Examples include:
-
-- Employee name
-- Department name
-- Location name
-
-### UNIQUE
-
-Used to prevent duplicate department and location names.
-
-### AUTO_INCREMENT
-
-Used to automatically generate sequential identifiers.
-
-Implemented for location and employee identifiers during the constraint implementation.
-
-### CHECK
-
-Used to ensure that employee age is **18 or above**.
-
-```sql
-CHECK (age >= 18)
-```
-
-### DEFAULT
-
-Used to automatically assign the current timestamp to the employee joining date when a value is not provided.
-
-```sql
-DEFAULT CURRENT_TIMESTAMP
-```
-
-### ENUM
-
-The employee gender field is restricted to:
-
-```sql
-ENUM('M','F')
-```
+- 💰 Retrieved unique employee salaries.
+- 🔎 Filtered employees based on salary and joining date.
+- ✏️ Updated missing employee designation.
+- 📋 Sorted employee records.
+- 💵 Calculated Finance department salary.
+- 👶 Retrieved minimum employee age.
+- 📍 Displayed highest salary for each location.
+- 📊 Calculated average salary by designation.
+- 👥 Retrieved departments with fewer than three employees.
+- 👩 Retrieved locations with average female employee age below 30.
+- 🔗 Displayed employee and department information using JOINs.
+- 🥇 Ranked employees based on salary.
+- 📈 Generated running total salary by department.
 
 ---
 
 ## 📚 SQL Concepts Covered
 
-This project demonstrates practical knowledge of:
+### 🏗️ DDL
 
-- Database Creation
-- Table Creation
-- Relational Database Design
-- Primary Keys
-- Foreign Keys
-- `CREATE`
-- `ALTER`
-- `RENAME`
-- `TRUNCATE`
-- `DROP`
-- `NOT NULL`
-- `UNIQUE`
-- `CHECK`
-- `DEFAULT`
-- `AUTO_INCREMENT`
-- `ENUM`
-- Referential Integrity
-- `ON DELETE CASCADE`
-- `ON UPDATE CASCADE`
+- CREATE
+- ALTER
+- RENAME
+- TRUNCATE
+- DROP
+
+### ✏️ DML
+
+- INSERT
+- UPDATE
+
+### 🔍 SQL Querying
+
+- SELECT
+- DISTINCT
+- AS
+- WHERE
+- ORDER BY
+- LIMIT
+
+### 📊 Aggregate Functions
+
+- SUM()
+- AVG()
+- MIN()
+
+### 🗂️ Data Grouping
+
+- GROUP BY
+- HAVING
+
+### 🔗 JOIN Operations
+
+- INNER JOIN
+- LEFT JOIN
+- RIGHT JOIN
+- CROSS JOIN
+- SELF JOIN
+
+### 📈 Window Functions
+
+- RANK()
+- DENSE_RANK()
+- PARTITION BY
+- SUM() OVER()
 
 ---
 
 ## 🧠 Key Learnings
 
-Through this project, I gained practical understanding of:
-
-- Creating and managing databases using MySQL.
-- Designing relational database tables.
-- Establishing Primary Key and Foreign Key relationships.
-- Modifying existing database structures using `ALTER`.
-- Adding, modifying, dropping, and renaming columns.
-- Managing database objects using `RENAME`, `TRUNCATE`, and `DROP`.
-- Implementing constraints for data validation.
-- Maintaining data integrity and referential integrity between related tables.
-
+- ✅ Designed and managed a relational database using MySQL.
+- ✅ Implemented database constraints to ensure data integrity.
+- ✅ Inserted and managed relational data.
+- ✅ Retrieved and analyzed data using SQL queries.
+- ✅ Worked with Aggregate Functions and SQL JOINs.
+- ✅ Applied Window Functions for analytical reporting.
+- ✅ Strengthened practical knowledge of SQL and relational database management.
 
 ---
 
 ## ✅ Conclusion
 
-This project successfully demonstrates the creation and management of an **Employee Database using MySQL DDL commands and constraints**.
+This project demonstrates the complete lifecycle of an Employee Database using MySQL, from database design and constraint implementation to data insertion and advanced SQL querying.
 
-By implementing table relationships and appropriate constraints, the database provides a structured approach to storing employee, department, and location information while maintaining data consistency and integrity.
-
-The project strengthened my practical knowledge of **database design, DDL operations, constraints, and relational database management using MySQL**.
+It strengthened my practical understanding of **relational database management, SQL querying, data analysis, JOIN operations, aggregate functions, and Window Functions**, while solving real-world business scenarios.
 
 ---
 
@@ -297,4 +248,8 @@ The project strengthened my practical knowledge of **database design, DDL operat
 
 **Hema Ishwarya C**
 
-Data Analytics Enthusiast | SQL | Excel | Power BI | Python
+**AI-Driven Data Analytics Enthusiast**
+
+### 💡 Skills
+
+`SQL` • `MySQL` • `Excel` • `Power BI` • `Python` • `Data Analytics` • `Relational Database Design`
